@@ -1,0 +1,271 @@
+/* ============================================================
+   NEXUS COMMAND CENTER — Design System: Tactical Brutalism
+   Creative North Star: "The Strategic Void"
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Surface Hierarchy (Tonal Carving) ── */
+  --surface-lowest:    #0E0E0E;
+  --surface-dim:       #131313;
+  --surface-low:       #1C1B1B;
+  --surface:           #131313;
+  --surface-container: #201F1F;
+  --surface-high:      #2A2A2A;
+  --surface-highest:   #353534;
+  --surface-bright:    #3A3939;
+  --surface-variant:   #353534;
+
+  /* ── Primary Palette (Emergency Red) ── */
+  --primary:           #FFB4A8;
+  --primary-container: #FF5540;
+  --primary-dim:       #C00100;
+  --on-primary:        #690100;
+  --on-primary-container: #5C0000;
+
+  /* ── Secondary ── */
+  --secondary:            #FFB4A8;
+  --secondary-container:  #970100;
+
+  /* ── Tertiary (Intel Blue) ── */
+  --tertiary:           #ACC7FF;
+  --tertiary-container: #488FFF;
+
+  /* ── Text Hierarchy ── */
+  --on-surface:         #E5E2E1;
+  --on-surface-variant: #EBBBB4;
+  --on-background:      #E5E2E1;
+
+  /* ── Error States ── */
+  --error:           #FFB4AB;
+  --error-container: #93000A;
+
+  /* ── Structural ── */
+  --outline:         #B18780;
+  --outline-variant: #603E39;
+  --surface-tint:    #FFB4A8;
+
+  /* ── Legacy compat aliases ── */
+  --text:    var(--on-surface);
+  --text-h:  #FFFFFF;
+  --bg:      var(--surface-lowest);
+  --border:  var(--surface-variant);
+  --code-bg: var(--surface-dim);
+  --accent:  var(--primary);
+  --accent-bg:     rgba(255, 85, 64, 0.15);
+  --accent-border: rgba(255, 85, 64, 0.4);
+  --shadow:  0 0 40px rgba(255, 180, 168, 0.10);
+
+  /* ── Typography ── */
+  --sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ── Spacing Scale ── */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  font: 14px/1.5 var(--sans);
+  color-scheme: dark;
+  color: var(--on-surface);
+  background: var(--surface-lowest);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-lowest);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* TACTICAL: No borders on root — boundaries via tonal carving */
+}
+
+/* ── Typography System ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--on-surface);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-md);
+}
+
+h3 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+
+h4 {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+p {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ── Tactical Labels ── */
+label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-sm);
+}
+
+/* ── Form Controls ── */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--on-surface);
+  background: transparent;
+  /* TACTICAL: Bottom-bar only input style */
+  border: none;
+  border-bottom: 2px solid var(--outline);
+  border-radius: 0; /* SHARP EDGES */
+  padding: 10px 0;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-bottom-color: var(--primary-container);
+  box-shadow: 0 2px 12px rgba(255, 85, 64, 0.15);
+}
+
+input::placeholder {
+  color: var(--outline);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Range Sliders ── */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--surface-high);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--primary-container);
+  border: none;
+  border-radius: 0; /* SHARP */
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 85, 64, 0.4);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--primary-container);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(255, 85, 64, 0.4);
+}
+
+/* ── Buttons ── */
+button {
+  font-family: var(--sans);
+  cursor: pointer;
+  border-radius: 0; /* ALL BUTTONS: SHARP */
+  transition: all 0.15s ease;
+}
+
+/* ── Scrollbar Styling ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-lowest);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-bright);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--outline-variant);
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(255, 85, 64, 0.3);
+  color: var(--on-surface);
+}
+
+/* ── Monospace Accents ── */
+code, .mono {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--on-surface);
+}
+
+/* ── Utility: Ghost Border ── */
+.ghost-border {
+  border: 1px solid rgba(96, 62, 57, 0.15);
+}

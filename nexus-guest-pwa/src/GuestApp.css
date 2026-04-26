@@ -1,0 +1,805 @@
+/* ============================================================
+   NEXUS GUEST SOS PWA — Component Styles
+   Design: Tactical Brutalism / Mobile Emergency Interface
+   
+   RULES:
+   ✗ No rounded corners (0px border-radius)
+   ✗ No 1px dividers
+   ✓ SOS button is the visual anchor
+   ✓ Tonal carving for depth
+   ✓ Neon red glow for urgency
+   ============================================================ */
+
+/* ── Container Shell ── */
+.pwa-container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-lowest);
+  position: relative;
+}
+
+/* ── Top Bar ── */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--surface-lowest);
+  position: relative;
+}
+
+.top-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-container), transparent);
+  opacity: 0.15;
+}
+
+.logo {
+  font-family: var(--heading);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--primary-container);
+  text-shadow: 0 0 20px rgba(255, 85, 64, 0.3);
+}
+
+.status-online {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #22c55e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-online::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  display: inline-block;
+  box-shadow: 0 0 8px #22c55e;
+  animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px #22c55e; }
+  50% { opacity: 0.6; box-shadow: 0 0 10px #22c55e; }
+}
+
+/* ── Emergency Status Section ── */
+.status-section {
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--surface-dim);
+}
+
+.status-section.clear {
+  background: linear-gradient(180deg, rgba(34, 197, 94, 0.04), var(--surface-dim));
+}
+
+.status-section.active-crisis {
+  background: linear-gradient(180deg, rgba(255, 85, 64, 0.08), var(--surface-dim));
+}
+
+.status-label {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.status-label.safe { color: #22c55e; }
+.status-label.danger { color: var(--primary-container); }
+
+.status-sublabel {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Main Content ── */
+.pwa-main {
+  flex: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Voice SOS Section ── */
+.voice-sos-section {
+  background: var(--surface-container);
+  padding: 28px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+  position: relative;
+  /* No border, no radius */
+}
+
+.voice-sos-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+  opacity: 0.3;
+}
+
+.voice-sos-section:hover {
+  background: var(--surface-high);
+}
+
+.mic-btn {
+  width: 64px;
+  height: 64px;
+  background: var(--surface-highest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin: 0 auto 12px;
+  transition: all 0.3s;
+  /* SHARP */
+  border-radius: 0;
+  border: none;
+}
+
+.mic-btn.recording {
+  background: var(--primary-container);
+  box-shadow: 0 0 30px rgba(255, 85, 64, 0.5);
+  animation: micPulse 1s infinite;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 85, 64, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(255, 85, 64, 0.7); }
+}
+
+.voice-sos-section p {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+.transcript {
+  font-style: italic;
+  color: var(--primary);
+  margin-top: 12px;
+  font-size: 13px;
+  font-family: var(--mono);
+}
+
+/* ── SOS Button (The Visual Anchor) ── */
+.sos-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.sos-button {
+  width: 180px;
+  height: 180px;
+  border-radius: 0; /* TACTICAL: Sharp SOS button */
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--primary-container), #930100);
+  color: white;
+  border: none;
+  font-family: var(--heading);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  /* Neon glow — ambient shadow tinted with primary */
+  box-shadow: 0 0 40px rgba(255, 85, 64, 0.3),
+              0 0 80px rgba(255, 85, 64, 0.1);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sos-button::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgba(255, 85, 64, 0.2);
+  animation: sosRipple 2.5s infinite;
+}
+
+.sos-button::after {
+  content: '';
+  position: absolute;
+  inset: -16px;
+  border: 1px solid rgba(255, 85, 64, 0.1);
+  animation: sosRipple 2.5s infinite 0.5s;
+}
+
+@keyframes sosRipple {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+
+.sos-button:hover {
+  box-shadow: 0 0 60px rgba(255, 85, 64, 0.5),
+              0 0 100px rgba(255, 85, 64, 0.15);
+  transform: scale(1.02);
+}
+
+.sos-button:active {
+  transform: scale(0.98);
+}
+
+.sos-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.sos-caption {
+  margin-top: 16px;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--on-surface-variant);
+  font-family: var(--mono);
+}
+
+/* ── Input Fields ── */
+.input-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.input-group label {
+  font-family: var(--sans);
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input-group input,
+.input-group select {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--surface-bright);
+  color: var(--on-surface);
+  padding: 12px 0;
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.2s;
+  /* SHARP: 0px radius */
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-bottom-color: var(--primary-container);
+  box-shadow: 0 2px 10px rgba(255, 85, 64, 0.15);
+}
+
+.input-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23EBBBB4' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+  padding-right: 24px;
+}
+
+/* Fix for mobile select dropdown items visibility */
+.input-group select option {
+  background-color: #1C1B1B; /* Explicit dark background */
+  color: #E6E6E6; /* Explicit light text */
+  padding: 12px;
+}
+
+.input-row {
+  display: flex;
+  gap: 20px;
+}
+
+.input-row .input-group {
+  flex: 1;
+}
+
+/* ── Quick Actions Grid ── */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.quick-action-tile {
+  background: var(--surface-container);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: none;
+  color: var(--on-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-action-tile:hover {
+  background: var(--surface-high);
+}
+
+.quick-action-tile .icon {
+  font-size: 22px;
+}
+
+.quick-action-tile .tile-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--on-surface-variant);
+}
+
+/* ── Zone Indicator ── */
+.zone-indicator {
+  padding: 20px 24px;
+  background: var(--surface-container);
+  text-align: center;
+  margin-top: auto;
+}
+
+.zone-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  margin-bottom: 4px;
+}
+
+.zone-updated {
+  font-size: 10px;
+  color: var(--on-surface-variant);
+}
+
+.lang-indicator {
+  font-size: 10px;
+  color: var(--on-surface-variant);
+  text-align: center;
+  padding: 16px 24px;
+  background: var(--surface-dim);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ── NEXUS Footer ── */
+.nexus-footer {
+  padding: 16px 24px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--outline-variant);
+  text-transform: uppercase;
+  background: var(--surface-lowest);
+}
+
+/* ============================================================
+   CRISIS ACTIVE STATE
+   ============================================================ */
+
+.status-container {
+  justify-content: flex-start;
+  padding-top: 0;
+}
+
+/* ── Crisis Header Bar ── */
+.crisis-header {
+  background: linear-gradient(135deg, var(--primary-container), var(--primary));
+  padding: 16px 24px;
+  text-align: center;
+  animation: crisisHeaderPulse 3s infinite;
+}
+
+@keyframes crisisHeaderPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.crisis-header h2 {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: white;
+  margin: 0 0 2px;
+}
+
+.crisis-header p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+/* ── Pulse Loader (Crisis Active) ── */
+.pulse-loader {
+  width: 80px;
+  height: 80px;
+  background: var(--primary-container);
+  margin: 32px auto 24px;
+  position: relative;
+  box-shadow: 0 0 40px rgba(255, 85, 64, 0.4);
+  /* SHARP */
+  border-radius: 0;
+}
+
+.pulse-loader::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--primary-container);
+  animation: pulseRipple 1.5s infinite;
+}
+
+@keyframes pulseRipple {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* ── Status Badge ── */
+.status-badge {
+  background: rgba(255, 85, 64, 0.1);
+  color: var(--primary-container);
+  padding: 8px 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin: 16px auto;
+  display: inline-block;
+  text-transform: uppercase;
+  /* NO border, NO radius */
+}
+
+/* ── Crisis Logo ── */
+.status-container .logo {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.status-container h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* ── Reassurance Card (Glassmorphic) ── */
+.reassurance-card {
+  background: rgba(53, 53, 52, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 24px;
+  margin: 24px 24px;
+  text-align: left;
+  /* Ghost border */
+  border: 1px solid rgba(96, 62, 57, 0.15);
+}
+
+.reassurance-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--on-surface);
+}
+
+.ai-msg {
+  color: var(--primary);
+  font-style: italic;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  padding-left: 12px;
+  /* Accent block on left instead of border */
+  position: relative;
+}
+
+.ai-msg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--primary-container);
+  opacity: 0.5;
+}
+
+/* ── Safety Tips ── */
+.safety-tips {
+  text-align: left;
+  margin: 0 24px 24px;
+}
+
+.safety-tips label {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--on-surface-variant);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.safety-tips ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.safety-tips li {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  padding: 10px 12px;
+  background: var(--surface-container);
+  position: relative;
+  padding-left: 24px;
+}
+
+.safety-tips li::before {
+  content: '▸';
+  position: absolute;
+  left: 10px;
+  color: var(--primary-container);
+  font-weight: 700;
+}
+
+/* ── Cancel Button ── */
+.cancel-btn {
+  background: transparent;
+  border: 1px solid rgba(96, 62, 57, 0.15);
+  color: var(--on-surface-variant);
+  padding: 14px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 0 24px 24px;
+  transition: all 0.15s;
+  /* SHARP */
+  border-radius: 0;
+}
+
+.cancel-btn:hover {
+  border-color: var(--primary-container);
+  color: var(--primary);
+}
+
+/* ── Emergency Call Button ── */
+.emergency-call-btn {
+  background: var(--primary-container);
+  color: white;
+  border: none;
+  padding: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  width: 100%;
+  box-shadow: 0 0 20px rgba(255, 85, 64, 0.3);
+  transition: box-shadow 0.15s;
+  border-radius: 0;
+}
+
+.emergency-call-btn:hover {
+  box-shadow: 0 0 30px rgba(255, 85, 64, 0.5);
+}
+
+/* ── Share Location Button ── */
+.share-location-btn {
+  background: transparent;
+  border: 1px solid rgba(96, 62, 57, 0.15);
+  color: var(--on-surface-variant);
+  padding: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.15s;
+  border-radius: 0;
+}
+
+.share-location-btn:hover {
+  border-color: var(--primary-container);
+  color: var(--primary);
+}
+
+/* ── Crisis Actions ── */
+.crisis-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 24px 24px;
+  margin-top: auto;
+}
+
+/* ── Subtitle ── */
+.subtitle {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+
+/* ── Map Overlay & Navigation ── */
+.map-overlay-container {
+  position: fixed;
+  inset: 0;
+  top: 120px; /* Below crisis header */
+  background: var(--surface-lowest);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.pwa-map-surface {
+  flex: 1;
+  border: 1px solid rgba(255, 85, 64, 0.2);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  margin-bottom: 20px;
+}
+
+.map-legend {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--on-surface-variant);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-legend .dot {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.map-legend .dot.safe { background: #40FF88; box-shadow: 0 0 8px #40FF88; }
+
+.navigation-status {
+  background: var(--surface-container);
+  padding: 16px;
+  border-left: 4px solid var(--primary-container);
+}
+
+.status-indicator-mini {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--primary-container);
+  margin-bottom: 4px;
+}
+
+.navigation-status p {
+  font-size: 12px;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.view-map-btn {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 1px solid var(--primary-container);
+  padding: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s;
+  border-radius: 0;
+}
+
+.view-map-btn:hover {
+  background: var(--primary-container);
+  color: white;
+  box-shadow: 0 0 20px rgba(255, 85, 64, 0.3);
+}
+
+/* ── Map Fallback Radar Styles ── */
+.map-fallback {
+  width: 100%;
+  height: 100%;
+  background: #0E0E0E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 85, 64, 0.2);
+}
+
+.radar-grid {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 1px solid rgba(255, 85, 64, 0.05);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent, transparent 30px, rgba(255, 85, 64, 0.03) 31px);
+}
+
+.radar-sweep {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(255, 85, 64, 0.1) 100%);
+  border-radius: 50%;
+  animation: sweep 4s linear infinite;
+  transform-origin: center;
+}
+
+.fallback-text {
+  z-index: 10;
+  text-align: center;
+  font-family: var(--mono);
+}
+
+.fallback-text p {
+  color: var(--primary-container);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.fallback-text small {
+  color: #666;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+@keyframes sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

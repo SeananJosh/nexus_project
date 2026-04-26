@@ -1,0 +1,92 @@
+/* ============================================================
+   NEXUS GUEST SOS PWA — Base Styles
+   Design: Tactical Brutalism / "The Strategic Void"
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ── Surface Hierarchy ── */
+  --surface-lowest:    #0E0E0E;
+  --surface-dim:       #131313;
+  --surface-low:       #1C1B1B;
+  --surface:           #131313;
+  --surface-container: #201F1F;
+  --surface-high:      #2A2A2A;
+  --surface-highest:   #353534;
+  --surface-bright:    #3A3939;
+  --surface-variant:   #353534;
+
+  /* ── Primary (Emergency Red) ── */
+  --primary:           #FFB4A8;
+  --primary-container: #FF5540;
+  --primary-dim:       #C00100;
+  --on-primary:        #690100;
+
+  /* ── Tertiary (Intel Blue) ── */
+  --tertiary:           #ACC7FF;
+  --tertiary-container: #488FFF;
+
+  /* ── Text ── */
+  --on-surface:         #E5E2E1;
+  --on-surface-variant: #EBBBB4;
+  --on-background:      #E5E2E1;
+
+  /* ── Error ── */
+  --error:           #FFB4AB;
+  --error-container: #93000A;
+
+  /* ── Structural ── */
+  --outline:         #B18780;
+  --outline-variant: #603E39;
+  --surface-tint:    #FFB4A8;
+
+  /* ── Legacy ── */
+  --text:    var(--on-surface);
+  --text-h:  #FFFFFF;
+  --bg:      var(--surface-lowest);
+  --accent:  var(--primary);
+
+  /* ── Typography ── */
+  --sans:    'Inter', system-ui, sans-serif;
+  --heading: 'Inter', system-ui, sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  font: 14px/1.5 var(--sans);
+  color-scheme: dark;
+  color: var(--on-surface);
+  background: var(--surface-lowest);
+  -webkit-font-smoothing: antialiased;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-lowest);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--heading);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+p { margin: 0; }
+
+::selection {
+  background: rgba(255, 85, 64, 0.3);
+  color: var(--on-surface);
+}
